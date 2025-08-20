@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="BhashaConnect - Delivering Multilingual Content in Indian Regional Languages">
+
+    <title>BhashaConnect - Multilingual Content Delivery</title>
+
+    
+
+    <!-- Leaflet CSS for the map -->
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+
+    <!-- External CSS for styling -->
+
+    <style>
+
+        /* General body styles */
+
+        body {
+
+            font-family: 'Arial', sans-serif;
+
+            background-color: #f4f4f4;
+
+            margin: 0;
+
+            padding: 0;
+
+        }
+
+
+        /* Header styling with light font weight and animation */
+
+        header {
+
+            background-color: #3b5998;
+
+            padding: 20px;
+
+            color: white;
+
+            text-align: center;
+
+            font-size: 24px;
+
+            font-weight: lighter;
+
+            transition: background-color 0.5s ease; /* Smooth background color transition */
+
+        }
+
+
+        /* Navigation bar styling (bold text) */
+
+        nav {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            padding: 10px 20px;
+
+            background-color: #4CAF50;
+
+            color: white;
+
+            font-weight: bold; /* Bold navigation */
+
+            transition: background-color 0.3s ease; /* Smooth background color transition */
+
+        }
+
+
+        nav a {
+
+            color: white;
+
+            padding: 10px 20px;
+
+            text-decoration: none;
+
+            font-size: 18px;
+
+            transition: background-color 0.3s ease; /* Smooth background color transition */
+
+        }
+
+
+        nav a:hover {
+
+            background-color: #45a049;
+
+            border-radius: 4px;
+
+        }
+
+
+        /* Language selector dropdown (bold text) */
+
+        .language-select {
+
+            padding: 10px;
+
+            font-size: 16px;
+
+            border: none;
+
+            background-color: white;
+
+            color: black;
+
+            border-radius: 5px;
+
+            font-weight: bold; /* Bold language selector */
+
+        }
+
+
+        /* Main content section */
+
+        main {
+
+            padding: 20px;
+
+            background-color: white;
+
+            margin: 20px;
+
+            border-radius: 8px;
+
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+
+        }
+
+
+        .content {
+
+            text-align: center;
+
+            font-size: 20px;
+
+            margin-top: 20px;
+
+            opacity: 0;
+
+            transition: opacity 1s ease-in-out; /* Fade-in animation */
+
+        }
+
+
+        .content.visible {
+
+            opacity: 1;
+
+        }
+
+
+        .hidden {
+
+            display: none;
+
+        }
+
+
+        /* Styling for the map container */
+
+        #map {
+
+            height: 500px; /* Adjust height as needed */
+
+            margin-top: 20px;
+
+            border: 2px solid #4CAF50; /* Add border to the map */
+
+            transition: border-color 0.3s ease; /* Smooth border color transition */
+
+        }
+
+
+        #map:hover {
+
+            border-color: #2a9d8f; /* Change border color on hover */
+
+        }
+
+
+        /* Tooltip styling for hover */
+
+        .leaflet-tooltip {
+
+            background-color: rgba(255, 255, 255, 0.8);
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+
+            padding: 10px;
+
+            font-size: 14px;
+
+            color: #333;
+
+            transition: opacity 0.3s ease;
+
+        }
+
+
+        /* Footer styling */
+
+        footer {
+
+            background-color: #4CAF50;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 10px;
+
+            position: fixed;
+
+            width: 100%;
+
+            bottom: 0;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- Header Section (lighter text) -->
+
+    <header id="heading">
+
+        Welcome to BhashaConnect - Bridging Language Barriers Across Indian Languages
+
+    </header>
+
+
+    <!-- Navigation Bar with Language Selector (bold text) -->
+
+    <nav>
+
+        <div>
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#services">Services</a>
+
+            <a href="#contact">Contact</a>
+
+        </div>
+
+        <div>
+
+            <label for="languageSelect">Choose Language: </label>
+
+            <select id="languageSelect" class="language-select" onchange="changeLanguage()">
+
+                <option value="en">English</option>
+
+                <option value="hi">हिन्दी (Hindi)</option>
+
+                <option value="bn">বাংলা (Bengali)</option>
+
+                <option value="te">తెలుగు (Telugu)</option>
+
+                <option value="mr">मराठी (Marathi)</option>
+
+                <option value="ta">தமிழ் (Tamil)</option>
+
+                <option value="gu">ગુજરાતી (Gujarati)</option>
+
+                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+
+                <option value="ml">മലയാളം (Malayalam)</option>
+
+                <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+
+                <option value="or">ଓଡ଼ିଆ (Odia)</option>
+
+                <option value="ur">اردو (Urdu)</option>
+
+                <option value="sa">संस्कृत (Sanskrit)</option>
+
+            </select>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Main Content Section -->
+
+    <main>
+
+        <div id="content-en" class="content visible">
+
+            <h1>Welcome to BhashaConnect</h1>
+
+            <p>We deliver personalized and dynamic content in your preferred language. Explore the world through BhashaConnect in the language you choose.</p>
+
+        </div>
+
+        
+
+        <div id="content-hi" class="content hidden">
+
+            <h1>भाषा कनेक्ट में आपका स्वागत है</h1>
+
+            <p>हम आपकी पसंदीदा भाषा में व्यक्तिगत और गतिशील सामग्री प्रदान करते हैं। अपनी भाषा में दुनिया का अन्वेषण करें।</p>
+
+        </div>
+
+        
+
+        <div id="content-bn" class="content hidden">
+
+            <h1>ভাষা কানেক্টে আপনাকে স্বাগতম</h1>
+
+            <p>আমরা আপনার পছন্দের ভাষায় ব্যক্তিগত এবং গতিশীল বিষয়বস্তু সরবরাহ করি। আপনার ভাষায় বিশ্বের অন্বেষণ করুন।</p>
+
+        </div>
+
+        
+
+        <div id="content-te" class="content hidden">
+
+            <h1>భాషా కనెక్ట్‌లోకి స్వాగతం</h1>
+
+            <p>మీరు కోరుకున్న భాషలో వ్యక్తిగతీకరించిన, గమ్యం పొందిన కంటెంట్‌ను అందిస్తున్నాము. మీ భాష ద్వారా ప్రపంచాన్ని అన్వేషించండి.</p>
+
+        </div>
+
+        
+
+        <div id="content-mr" class="content hidden">
+
+            <h1>भाषा कनेक्टमध्ये आपले स्वागत आहे</h1>
+
+            <p>आम्ही आपल्या पसंतीच्या भाषेत वैयक्तिकृत आणि गतिशील सामग्री वितरीत करतो. आपल्या भाषेतून जगाचा शोध घ्या.</p>
+
+        </div>
+
+        
+
+        <div id="content-ta" class="content hidden">
+
+            <h1>பாஷா கனெக்டில் வரவேற்கிறோம்</h1>
+
+            <p>நீங்கள் விரும்பும் மொழியில் தனிப்பயன் மற்றும் गतிமான உள்ளடக்கத்தை வழங்குகிறோம். உங்கள் மொழியில் உலகத்தை ஆராயுங்கள்.</p>
+
+        </div>
+
+        
+
+        <div id="content-gu" class="content hidden">
+
+            <h1>ભાષા કનેક્ટમાં તમારું સ્વાગત છે</h1>
+
+            <p>અમે તમારી પસંદગીની ભાષામાં વ્યક્તિગત અને ગતિશીલ સામગ્રી પ્રદાન કરીએ છીએ. તમારી ભાષા દ્વારા વિશ્વનો અન્વેષણ કરો.</p>
+
+        </div>
+
+        
+
+        <div id="content-kn" class="content hidden">
+
+            <h1>ಭಾಷಾ ಕನೆಕ್ಟ್‌ಗೆ ಸ್ವಾಗತ</h1>
+
+            <p>ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಭಾಷೆಯಲ್ಲಿ ವೈಯಕ್ತಿಕ ಮತ್ತು ಚಲನೆ ಹೊಂದಿದ ವಿಷಯವನ್ನು ನಾವು ಒದಗಿಸುತ್ತೇವೆ. ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಜಗತ್ತನ್ನು ಅನ್ವೇಷಿಸಿ.</p>
+
+        </div>
+
+        
+
+        <div id="content-ml" class="content hidden">
+
+            <h1>ഭാഷാ കണക്റ്റിലേക്ക് സ്വാഗതം</h1>
+
+            <p>നിങ്ങളുടെ ഇഷ്ടഭാഷയിൽ വ്യക്തിപരമായും പ്രാപ്തമാക്കപ്പെട്ട ഉള്ളടക്കം ഞങ്ങൾ നൽകുന്നു. നിങ്ങളുടെ ഭാഷയിൽ ലോകത്തെ അനുഭവിക്കുക.</p>
+
+        </div>
+
+        
+
+        <div id="content-pa" class="content hidden">
+
+            <h1>ਭਾਸ਼ਾ ਕਨੇਕਟ ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ</h1>
+
+            <p>ਅਸੀਂ ਤੁਹਾਡੇ ਪਸੰਦੀਦਾ ਭਾਸ਼ਾ ਵਿੱਚ ਵਿਅਕਤੀਗਤ ਅਤੇ ਗਤੀਸ਼ੀਲ ਸਮੱਗਰੀ ਪ੍ਰਦਾਨ ਕਰਦੇ ਹਾਂ। ਆਪਣੇ ਭਾਸ਼ਾ ਵਿੱਚ ਦੁਨੀਆਂ ਦੀ ਖੋਜ ਕਰੋ।</p>
+
+        </div>
+
+        
+
+        <div id="content-or" class="content hidden">
+
+            <h1>ଭାଷା କନେକ୍ଟରେ ସ୍ବାଗତ</h1>
+
+            <p>ଆମେ ଆପଣଙ୍କର ପସନ୍ଦର ଭାଷାରେ ବ୍ୟକ୍ତିଗତ ଓ ଗତିଶୀଳ ବିଷୟବସ୍ତୁ ପ୍ରଦାନ କରୁଛୁ। ଆପଣଙ୍କର ଭାଷାରେ ଦୁନିଆକୁ ଅନ୍ବେଷଣ କରନ୍ତୁ।</p>
+
+        </div>
+
+        
+
+        <div id="content-ur" class="content hidden">
+
+            <h1>بهاشا کنیکٹ میں خوش آمدید</h1>
+
+            <p>ہم آپ کی پسندیدہ زبان میں ذاتی نوعیت اور متحرک مواد فراہم کرتے ہیں۔ اپنی زبان میں دنیا کا تجربہ کریں۔</p>
+
+        </div>
+
+        
+
+        <div id="content-sa" class="content hidden">
+
+            <h1>भाषा कनेक्टमध्ये स्वागतं</h1>
+
+            <p>आवश्यक भाषायाम् व्यक्तिगत च गतिशील सामग्री वितरिष्यामः। तव भाषायाम् जगत् अनुभव स्वीकुरु।</p>
+
+        </div>
+
+
+        <!-- Map container -->
+
+        <div id="map"></div>
+
+    </main>
+
+
+    <!-- Footer Section -->
+
+    <footer>
+
+        © 2024 BhashaConnect | Multilingual Content Delivery Platform
+
+    </footer>
+
+
+    <!-- Leaflet JS for the map -->
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+
+        // Initialize map
+
+        var map = L.map('map').setView([20.5937, 78.9629], 5); // Center on India with zoom level
+
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+
+            maxZoom: 18,
+
+            attribution: '© OpenStreetMap contributors'
+
+        }).addTo(map);
+
+
+        // Map data (India states and their language information)
+
+        var states = {
+
+            "Maharashtra": {
+
+                lat: 19.6011, lon: 75.9416, languages: ["Marathi"]
+
+            },
+
+            "Karnataka": {
+
+                lat: 15.3173, lon: 75.7139, languages: ["Kannada"]
+
+            },
+
+            "Tamil Nadu": {
+
+                lat: 11.1271, lon: 78.6569, languages: ["Tamil"]
+
+            },
+
+            "Kerala": {
+
+                lat: 10.8505, lon: 76.2711, languages: ["Malayalam"]
+
+            },
+
+            "Gujarat": {
+
+                lat: 22.2587, lon: 71.1924, languages: ["Gujarati"]
+
+            },
+
+            "Punjab": {
+
+                lat: 30.7333, lon: 76.7794, languages: ["Punjabi"]
+
+            },
+
+            "West Bengal": {
+
+                lat: 22.9868, lon: 87.855, languages: ["Bengali"]
+
+            },
+
+            "Uttar Pradesh": {
+
+                lat: 26.8467, lon: 80.9462, languages: ["Hindi"]
+
+            },
+
+            "Odia": {
+
+                lat: 20.9517, lon: 85.0985, languages: ["Odia"]
+
+            },
+
+            "Telangana": {
+
+                lat: 17.1232, lon: 81.2915, languages: ["Telugu"]
+
+            },
+
+            "Rajasthan": {
+
+                lat: 27.0238, lon: 74.2176, languages: ["Hindi"]
+
+            }
+
+        };
+
+
+        // Add markers with tooltips
+
+        for (var state in states) {
+
+            var stateInfo = states[state];
+
+            L.marker([stateInfo.lat, stateInfo.lon])
+
+                .addTo(map)
+
+                .bindTooltip(stateInfo.languages.join(', '), {
+
+                    permanent: true,
+
+                    direction: 'top',
+
+                    className: 'leaflet-tooltip'
+
+                });
+
+        }
+
+
+        function changeLanguage() {
+
+            var language = document.getElementById('languageSelect').value;
+
+
+            // Hide all content sections
+
+            document.querySelectorAll('.content').forEach(function(content) {
+
+                content.classList.remove('visible');
+
+                content.classList.add('hidden');
+
+            });
+
+
+            // Show the selected language content
+
+            document.getElementById('content-' + language).classList.remove('hidden');
+
+            document.getElementById('content-' + language).classList.add('visible');
+
+
+            // Update the heading based on language selection
+
+            var headingText = {
+
+                en: "Welcome to BhashaConnect - Bridging Language Barriers Across Indian Languages",
+
+                hi: "भाषा कनेक्ट में आपका स्वागत है - भारतीय भाषाओं में अंतर को पाटते हुए",
+
+                bn: "ভাষা সংযোগে স্বাগতম - ভারতীয় ভাষার ব্যবধান পূরণ করা",
+
+                te: "భాష కనెక్ట్‌కి స్వాగతం - భారతీయ భాషల మధ్య అంతరాలను నింపటం",
+
+                mr: "भाषा कनेक्टमध्ये आपले स्वागत आहे - भारतीय भाषांतील अंतर कमी करत आहे",
+
+                ta: "பாஷா கனெக்டில் வரவேற்கிறோம் - இந்திய மொழிகளின் இடைவெளியை குறைக்கிறது",
+
+                gu: "ભાષા કનેક્ટમાં આપનું સ્વાગત છે - ભારતીય ભાષાઓ વચ્ચેનો અંત ખતમ કરવો",
+
+                kn: "ಭಾಷಾ ಕನೆಕ್ಟ್‌ಗೆ ಸ್ವಾಗತ - ಭಾರತೀಯ ಭಾಷೆಗಳ ನಡುವಿನ ಅಂತರವನ್ನು ಮುಚ್ಚುವುದು",
+
+                ml: "ഭാഷാ കണക്റ്റിലേക്ക് സ്വാഗതം - ഇന്ത്യൻ ഭാഷകൾക്കിടയിലെ വ്യത്യാസങ്ങൾ അടയ്ക്കുന്നു",
+
+                pa: "ਭਾਸ਼ਾ ਕਨੇਕਟ ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ - ਭਾਰਤੀ ਭਾਸ਼ਾਵਾਂ ਵਿਚਕਾਰ ਦੂਰੀ ਘਟਾਉਣਾ",
+
+                or: "ଭାଷା କନେକ୍ଟରେ ସ୍ବାଗତ - ଭାରତୀୟ ଭାଷାମାନଙ୍କର ଅନ୍ତର କମାଇବା",
+
+                ur: "بهاشا کنیکٹ میں خوش آمدید - بھارتی زبانوں کے درمیان فرق کو ختم کرنا",
+
+                sa: "भाषा कनेक्टमध्ये स्वागतं - भारतीय भाषायाम् अंतरं कमी करणं"
+
+            };
+
+            document.getElementById('heading').innerText = headingText[language] || headingText['en'];
+
+        }
+
+    </script>
+
+</body>
+
+</html>

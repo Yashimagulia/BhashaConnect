@@ -1,0 +1,53 @@
+import os
+from flask import Flask, jsonify, request, session
+from flask_cors import CORS
+import requests
+from pyngrok import ngrok
+
+app = Flask(__name__)
+CORS(app)
+app.secret_key = 'supersecretkey'
+
+# Replace with your News API key
+NEWS_API_KEY = 'YOUR_NEWS_API_KEY'  # Put your API key here
+NEWS_API_URL = 'https://newsapi.org/v2/top-headlines'
+
+# Mock user data
+users = {
+    'user1': {'password': 'password123', 'preferred_lang': 'en'},
+    'user2': {'password': 'password123', 'preferred_lang': 'hi'}
+}
+
+@app.route('/api/login', methods=['POST'])
+def login():
+    username = request.json.get('username')
+    password = request.json.get('password')
+    user = users.get(username)
+    if user and user['password'] == password:
+        session['username'] = username
+        return jsonify({"message": "Login successful", "preferred_lang": user['preferred_lang']})
+    return jsonify({"message": "Invalid credentials"}), 401
+
+@app.route('/api/localized-news', methods=['GET'])
+def localized_news():
+    if 'username' not in session:
+        return jsonify({"message": "Unauthorized"}), 401
+    user_lang = users[session['username']]['preferred_lang']
+    params = {'apiKey': NEWS_API_KEY, 'country': 'in', 'language': user_lang}
+    response = requests.get(NEWS_API_URL, params=params)
+    if response.ok:
+        articles = response.json().get('articles', [])
+        news_headlines = [article['title'] for article in articles]
+        return jsonify({"news": news_headlines})
+    else:
+        return jsonify({"message": "Error fetching news"}), response.status_code
+
+@app.route('/api/logout', methods=['GET'])
+def logout():
+    session.pop('username', None)
+    return jsonify({"message": "Logged out"})
+
+# Start the server
+public_url = ngrok.connect(5000)
+print(f"Public URL for the app: {public_url}")
+app.run(port=5000)
